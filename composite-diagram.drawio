@@ -1,0 +1,215 @@
+<mxfile host="65bd71144e">
+    <diagram id="composite-diagram" name="MyPromise Composite Diagram">
+        <mxGraphModel dx="1057" dy="831" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="myPromiseClass" value="&amp;laquo;class&amp;raquo; MyPromise" style="swimlane;startSize=30;swimlaneFillColor=#FFFFFF;fillColor=#dae8fc;strokeColor=#333333;strokeOpacity=30;fontSize=14;fontStyle=1;html=1;rounded=1;arcSize=6;collapsible=0;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="40" width="720" height="540" as="geometry"/>
+                </mxCell>
+                <mxCell id="callbackComponent" value="Callback Arrays" style="swimlane;startSize=25;swimlaneFillColor=#FFFFFF;fillColor=#d5e8d4;strokeColor=#666666;strokeOpacity=30;fontSize=11;fontStyle=1;html=1;rounded=1;arcSize=8;collapsible=0;" parent="myPromiseClass" vertex="1">
+                    <mxGeometry x="341" y="40" width="350" height="190" as="geometry"/>
+                </mxCell>
+                <mxCell id="fulfilledCbs" value="onFulfilledCallbacks: Function[]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;strokeOpacity=30;fontSize=10;fontFamily=Courier New;" parent="callbackComponent" vertex="1">
+                    <mxGeometry x="20" y="50" width="310" height="35" as="geometry"/>
+                </mxCell>
+                <mxCell id="rejectedCbs" value="onRejectedCallbacks: Function[]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;strokeOpacity=30;fontSize=10;fontFamily=Courier New;" parent="callbackComponent" vertex="1">
+                    <mxGeometry x="20" y="125" width="310" height="35" as="geometry"/>
+                </mxCell>
+                <mxCell id="constructorComponent" value="constructor(executor)" style="swimlane;startSize=25;swimlaneFillColor=#FFFFFF;fillColor=#e1d5e7;strokeColor=#666666;strokeOpacity=30;fontSize=11;fontStyle=1;html=1;rounded=1;arcSize=8;collapsible=0;" parent="myPromiseClass" vertex="1">
+                    <mxGeometry x="30" y="40" width="281" height="240" as="geometry"/>
+                </mxCell>
+                <mxCell id="resolveInner" value="&lt;b&gt;resolve(value)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;state を FULFILLED に変更&lt;br&gt;value を保存&lt;br&gt;onFulfilledCallbacks を実行&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeOpacity=30;fontSize=10;" parent="constructorComponent" vertex="1">
+                    <mxGeometry x="20" y="35" width="240" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="rejectInner" value="&lt;b&gt;reject(reason)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;state を REJECTED に変更&lt;br&gt;reason を保存&lt;br&gt;onRejectedCallbacks を実行&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeOpacity=30;fontSize=10;" parent="constructorComponent" vertex="1">
+                    <mxGeometry x="20" y="110" width="240" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="tryCatch" value="try { executor(resolve, reject) }&#xa;catch (e) { reject(e) }" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;strokeOpacity=30;fontSize=9;fontFamily=Courier New;" parent="constructorComponent" vertex="1">
+                    <mxGeometry x="20" y="185" width="240" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="relResolveCb" value="呼&lt;span style=&quot;color: rgb(63, 63, 63); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;出&lt;/span&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#82b366;fontSize=9;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="myPromiseClass" source="resolveInner" target="fulfilledCbs" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="relRejectCb" value="呼出" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b85450;fontSize=9;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="myPromiseClass" source="rejectInner" target="rejectedCbs" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="stateComponent" value="State Management" style="swimlane;startSize=25;swimlaneFillColor=#FFFFFF;fillColor=#fff2cc;strokeColor=#666666;strokeOpacity=30;fontSize=11;fontStyle=1;html=1;rounded=1;arcSize=8;collapsible=0;" parent="myPromiseClass" vertex="1">
+                    <mxGeometry x="30" y="320" width="281" height="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="stateField" value="state: &#39;pending&#39; | &#39;fulfilled&#39; | &#39;rejected&#39;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;strokeOpacity=30;fontSize=10;fontFamily=Courier New;" parent="stateComponent" vertex="1">
+                    <mxGeometry x="20" y="35" width="240" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="valueField" value="value: undefined | any" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;strokeOpacity=30;fontSize=10;fontFamily=Courier New;" parent="stateComponent" vertex="1">
+                    <mxGeometry x="20" y="70" width="240" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="reasonField" value="reason: undefined | any" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;strokeOpacity=30;fontSize=10;fontFamily=Courier New;" parent="stateComponent" vertex="1">
+                    <mxGeometry x="20" y="105" width="240" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="relResolveState" value="状態変更" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9673a6;fontSize=9;dashed=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" parent="myPromiseClass" source="resolveInner" target="stateField" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="20" y="108"/>
+                            <mxPoint x="20" y="369"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="thenComponent" value="then(onFulfilled, onRejected)" style="swimlane;startSize=25;swimlaneFillColor=#FFFFFF;fillColor=#dae8fc;strokeColor=#666666;strokeOpacity=30;fontSize=11;fontStyle=1;html=1;rounded=1;arcSize=8;collapsible=0;" parent="myPromiseClass" vertex="1">
+                    <mxGeometry x="341" y="239" width="350" height="270" as="geometry"/>
+                </mxCell>
+                <mxCell id="branchLabel" value="&lt;font style=&quot;font-size:9px&quot;&gt;state が FULFILLED → fulfilledTask()&lt;br&gt;state が REJECTED → rejectedTask()&lt;br&gt;state が PENDING → コールバック配列に push&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;strokeOpacity=30;fontSize=9;" parent="thenComponent" vertex="1">
+                    <mxGeometry x="20" y="35" width="310" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="argNormalize" value="&lt;font style=&quot;font-size:9px&quot;&gt;onFulfilled: 関数でなければ &lt;b&gt;v =&amp;gt; v&lt;/b&gt; に差し替え&lt;br&gt;onRejected: 関数でなければ &lt;b&gt;r =&amp;gt; { throw r }&lt;/b&gt; に差し替え&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeOpacity=30;fontSize=10;" parent="thenComponent" vertex="1">
+                    <mxGeometry x="20" y="90" width="310" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="promise2Create" value="&lt;b&gt;promise2 = new MyPromise(...)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;新しい Promise を生成して返す (仕様 2.2.7)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeOpacity=30;fontSize=10;" parent="thenComponent" vertex="1">
+                    <mxGeometry x="20" y="140" width="310" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="fulfilledTask" value="&lt;b&gt;fulfilledTask()&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;queueMicrotask で非同期実行&lt;br&gt;x = onFulfilled(value)&lt;br&gt;resolvePromise(promise2, x, ...)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeOpacity=30;fontSize=10;" parent="thenComponent" vertex="1">
+                    <mxGeometry x="20" y="190" width="148" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="rejectedTask" value="&lt;b&gt;rejectedTask()&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;queueMicrotask で非同期実行&lt;br&gt;x = onRejected(reason)&lt;br&gt;resolvePromise(promise2, x, ...)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeOpacity=30;fontSize=10;" parent="thenComponent" vertex="1">
+                    <mxGeometry x="182" y="190" width="148" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="relThenPush" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d6b656;fontSize=9;dashed=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" parent="myPromiseClass" source="branchLabel" target="fulfilledCbs" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="711" y="297"/>
+                            <mxPoint x="711" y="108"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="relThenPush2" value="push (pending時)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d6b656;fontSize=9;dashed=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" parent="myPromiseClass" source="branchLabel" target="rejectedCbs" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="711" y="297"/>
+                            <mxPoint x="711" y="183"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9673a6;fontSize=9;dashed=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" parent="myPromiseClass" source="rejectInner" target="stateField" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="20" y="183"/>
+                            <mxPoint x="20" y="369"/>
+                        </Array>
+                        <mxPoint x="61" y="118" as="sourcePoint"/>
+                        <mxPoint x="61" y="379" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="resolvePromiseFunc" value="&amp;laquo;function&amp;raquo; resolvePromise(promise2, x, resolve, reject)" style="swimlane;startSize=30;swimlaneFillColor=#FFFFFF;fillColor=#ffe6cc;strokeColor=#333333;strokeOpacity=30;fontSize=12;fontStyle=1;html=1;rounded=1;arcSize=6;collapsible=0;" parent="1" vertex="1">
+                    <mxGeometry x="810" y="40" width="480" height="540" as="geometry"/>
+                </mxCell>
+                <mxCell id="startNode" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#333333;strokeColor=#333333;aspect=fixed;" parent="resolvePromiseFunc" vertex="1">
+                    <mxGeometry x="102.5" y="40" width="30" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrowStartToCycle" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=2;" parent="resolvePromiseFunc" source="startNode" target="cycleCheck" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="cycleCheck" value="&lt;b&gt;Cycle Check&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;promise2 === x ?&lt;br&gt;→ reject(new TypeError(&#39;Chaining cycle...&#39;))&lt;/font&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeOpacity=30;fontSize=10;" parent="resolvePromiseFunc" vertex="1">
+                    <mxGeometry x="15" y="85" width="205" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="objectCheck" value="&lt;b&gt;x is Object / Function?&lt;/b&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeOpacity=30;fontSize=10;" parent="resolvePromiseFunc" vertex="1">
+                    <mxGeometry x="15" y="199" width="205" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="calledFlag" value="&lt;b&gt;let called = false&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;resolve/reject の一度きり呼び出しを保証&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeOpacity=30;fontSize=10;" parent="resolvePromiseFunc" vertex="1">
+                    <mxGeometry x="15" y="294" width="205" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="thenGetter" value="&lt;b&gt;const then = x.then&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;getter で例外が出る可能性 → try/catch&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;strokeOpacity=30;fontSize=10;" parent="resolvePromiseFunc" vertex="1">
+                    <mxGeometry x="15" y="362" width="205" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="thenFuncCheck" value="&lt;b&gt;typeof then === &#39;function&#39; ?&lt;/b&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeOpacity=30;fontSize=10;" parent="resolvePromiseFunc" vertex="1">
+                    <mxGeometry x="15" y="427" width="205" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="thenCall" value="&lt;b&gt;then.call(x, onResolve, onReject)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;onResolve(y): &lt;b&gt;再帰呼び出し&lt;/b&gt;&lt;br&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeOpacity=30;fontSize=10;" parent="resolvePromiseFunc" vertex="1">
+                    <mxGeometry x="275" y="490" width="172" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="exceptionHandler" value="&lt;b&gt;catch (e)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;called が false なら reject(e)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeOpacity=30;fontSize=10;" parent="resolvePromiseFunc" vertex="1">
+                    <mxGeometry x="275" y="363" width="172" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="primitiveResolve" value="&lt;b&gt;resolve(x)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;&amp;nbsp;x で fulfill&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeOpacity=30;fontSize=10;" parent="resolvePromiseFunc" vertex="1">
+                    <mxGeometry x="275" y="209" width="171" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow1" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;fontSize=9;" parent="resolvePromiseFunc" source="cycleCheck" target="objectCheck" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow2" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;fontSize=9;" parent="resolvePromiseFunc" source="objectCheck" target="calledFlag" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow3" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b85450;fontSize=9;fillColor=#f8cecc;" parent="resolvePromiseFunc" source="objectCheck" target="primitiveResolve" edge="1">
+                    <mxGeometry y="4" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="arrow4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;" parent="resolvePromiseFunc" source="calledFlag" target="thenGetter" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;" parent="resolvePromiseFunc" source="thenGetter" target="thenFuncCheck" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow6" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#82b366;fontSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="resolvePromiseFunc" source="thenFuncCheck" target="thenCall" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="480" y="333" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="arrow7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b85450;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=6;" parent="resolvePromiseFunc" source="thenFuncCheck" target="primitiveResolve" edge="1">
+                    <mxGeometry x="-0.8519" y="-23" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="250" y="457"/>
+                            <mxPoint x="250" y="234"/>
+                        </Array>
+                        <mxPoint x="-3" y="11" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="arrow8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b85450;fontSize=9;entryX=0;entryY=0.5;entryDx=0;entryDy=0;jumpStyle=arc;" parent="resolvePromiseFunc" source="thenGetter" target="exceptionHandler" edge="1">
+                    <mxGeometry x="1" y="26" relative="1" as="geometry">
+                        <mxPoint x="14" y="5" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="arrowRecursive" value="再帰呼出" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d6b656;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="resolvePromiseFunc" source="thenCall" target="startNode" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="relTaskToRP" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;fontSize=10;strokeWidth=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" parent="1" source="fulfilledTask" target="resolvePromiseFunc" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="475" y="560"/>
+                            <mxPoint x="780" y="560"/>
+                            <mxPoint x="780" y="310"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="relTaskToRP2" value="呼び出し" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;fontSize=10;strokeWidth=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" parent="1" source="rejectedTask" target="resolvePromiseFunc" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="637" y="560"/>
+                            <mxPoint x="780" y="560"/>
+                            <mxPoint x="780" y="310"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="relPrimitiveToResolve" value="resolve(x) 呼出" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#82b366;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;jumpStyle=arc;" parent="1" source="primitiveResolve" target="resolveInner" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1310" y="274"/>
+                            <mxPoint x="1310" y="20"/>
+                            <mxPoint x="270" y="20"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="closureNote" value="&lt;b&gt;クロージャ&lt;/b&gt;: resolve / reject は constructor のスコープで定義され、&lt;br&gt;then 内の fulfilledTask / rejectedTask から resolvePromise 経由で呼び出される" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#FFFFCC;strokeColor=#CCCC00;strokeOpacity=30;fontSize=10;align=left;spacingLeft=8;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="600" width="360" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="asyncNote" value="&lt;b&gt;非同期実行&lt;/b&gt;: queueMicrotask() により then のコールバックは&lt;br&gt;常にマイクロタスクとして非同期に実行される (仕様 2.2.4)" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#FFFFCC;strokeColor=#CCCC00;strokeOpacity=30;fontSize=10;align=left;spacingLeft=8;" parent="1" vertex="1">
+                    <mxGeometry x="420" y="600" width="340" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="calledNote" value="&lt;b&gt;called フラグ&lt;/b&gt;: thenable の then が resolve/reject を&lt;br&gt;複数回呼んでも最初の一回だけ有効にする" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#FFFFCC;strokeColor=#CCCC00;strokeOpacity=30;fontSize=10;align=left;spacingLeft=8;" parent="1" vertex="1">
+                    <mxGeometry x="810" y="600" width="240" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="recursiveNote" value="&lt;b&gt;再帰呼び出し&lt;/b&gt;: then.call の結果 y が更に thenable かもしれないため、&lt;br&gt;プリミティブ値にたどり着くまで再帰的に resolvePromise を呼ぶ" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#FFFFCC;strokeColor=#CCCC00;strokeOpacity=30;fontSize=10;align=left;spacingLeft=8;" parent="1" vertex="1">
+                    <mxGeometry x="1070" y="600" width="220" height="60" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
