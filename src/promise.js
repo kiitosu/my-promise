@@ -31,6 +31,119 @@ class MyPromise {
         }
     }
 
+    static resolve(value) {
+        // valueがMyPromiseならそのまま返却
+        if (value instanceof MyPromise) return value;
+        // それ以外はvalueで解決した新しいMyPromiseを返す
+        return new MyPromise((resolve) => resolve(value))
+    }
+
+    static reject(reason) {
+        // rejectは引数がMyPromise出会っても常に新しいPromiseを返す
+        return new MyPromise((_,reject) => reject(reason))
+    }
+
+    static race(promises) {
+        return new MyPromise((resolve, reject) => {
+            // promiseの解決をpromiseで待つ。
+            // 最初のpromiseが解決されたら new したPromiseのresolve, rejectを呼び出す
+            for (let i=0; i< promises.length; i++){
+                MyPromise.resolve(promises[i]).then(resolve, reject);
+            }
+        })
+    }
+
+    static all(promises) {
+        /*
+        Promiseの配列を受け取り、すべてがfulfilledになったら結果を配列で返す
+        1つでもrejectedになったら即座にrejectする
+        結果の配列は渡した順序を保持(resolveされた順番ではない)
+        */
+        return new MyPromise((resolve, reject) => {
+            const results = [];
+            let count = 0;
+
+            if(promises.length === 0) {
+                return resolve(results);
+            }
+
+            for (let i = 0; i < promises.length; i++) {
+                MyPromise.resolve(promises[i]).then(
+                    (value) => {
+                        // インデックスで順番を保持
+                        results[i] = value;
+                        // results.lengthは代入した一人は限らないのでcountでチェック
+                        count++;
+                        if(count === promises.length){
+                            resolve(results);
+                        }
+                    },
+                    (reason) => {
+                        reject(reason)
+                    }
+                )
+            }
+        })
+    }
+
+    static allSettled(promises) {
+        return new MyPromise((resolve) => {
+            const results = [];
+            let count = 0;
+
+            if(promises.length == 0){
+                return resolve(results);
+            }
+
+            for (let i = 0; i < promises.length; i ++){
+                MyPromise.resolve(promises[i]).then(
+                    (value) => {
+                        results[i] = {status: FULFILLED, value};
+                        count++;
+                        if(count === promises.length){
+                            resolve(results);
+                        }
+                    },
+                    (reason) => {
+                        results[i] = {status:REJECTED, reason};
+                        count++;
+                        if(count === promises.length){
+                            resolve(results);
+                        }
+                    }
+                )
+            }
+        })
+    }
+
+    static any(promises) {
+        // どれか一つでも fulfilled になればOK
+        // race とは どれか一つでも settled(fulfilled or rejected) になるかどうかの差がある
+        return new MyPromise((resolve, reject) => {
+            const reasons = [];
+            let count = 0;
+
+            if(promises.length===0){
+              return reject(new AggregateError([], 'All promises were rejected'));
+            }
+
+            for (let i = 0; i < promises.length; i++){
+                MyPromise.resolve(promises[i]).then(
+                    (value) => {
+                        resolve(value)
+                    },
+                    (reason) => {
+                        reasons[i] = reason;
+                        count++;
+                        if (count === promises.length){
+                            reject(new AggregateError(reasons, "All promises were rejected"))
+                        }
+                    }
+                )
+            }
+        })
+    }
+
     then(onFulfilled, onRejected) {
         // 仕様 2.2.1: 引数が関数でなければ無視(値を素通しさせる)
         onFulfilled = typeof onFulfilled === 'function' ? onFulfilled : (v) => v;
